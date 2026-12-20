@@ -1,0 +1,15 @@
+# Local secrets and build output
+.env
+.env.*
+.aws/
+.aws-sam/
+*.pem
+*.key
+*.zip
+*.bundle
+*.log
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+.DS_Store
