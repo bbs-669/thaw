@@ -1,0 +1,70 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Thaw - verified-understanding companion for winter break (Winter Hacks 2026)
+
+Parameters:
+  LlmProvider:
+    Type: String
+    Default: gemini
+    AllowedValues: [gemini, bedrock]   # flip to bedrock once Bedrock access is granted
+  ModelId:
+    Type: String
+    Default: amazon.nova-lite-v1:0     # used when LlmProvider=bedrock
+  GeminiModel:
+    Type: String
+    Default: gemini-3.5-flash-lite     # check this name is currently available; used when LlmProvider=gemini
+
+Resources:
+  SessionTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: pk, AttributeType: S}]
+      KeySchema: [{AttributeName: pk, KeyType: HASH}]
+      TimeToLiveSpecification: {AttributeName: ttl, Enabled: true}   # sessions auto-delete after 24h
+
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ['*']
+        AllowMethods: [GET, POST, DELETE, OPTIONS]
+        AllowHeaders: [content-type]
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 5
+        ThrottlingRateLimit: 2
+
+  ThawFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: handler.handler
+      Runtime: python3.12
+      Timeout: 29
+      MemorySize: 512
+      Environment:
+        Variables:
+          TABLE: !Ref SessionTable
+          LLM_PROVIDER: !Ref LlmProvider
+          MODEL_ID: !Ref ModelId
+          GEMINI_MODEL: !Ref GeminiModel
+          GEMINI_KEY_PARAM: /thaw/gemini-key
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref SessionTable}
+        - SSMParameterReadPolicy: {ParameterName: thaw/gemini-key}
+        - Statement:
+            - Effect: Allow
+              Action: [bedrock:InvokeModel]
+              Resource: '*'
+            - Effect: Allow
+              Action: [rekognition:DetectFaces]
+              Resource: '*'
+      Events:
+        Chat:     {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /chat,     Method: POST}}
+        State:    {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /state,    Method: GET}}
+        Feedback: {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /feedback, Method: POST}}
+        Forget:   {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /session,  Method: DELETE}}
+
+Outputs:
+  ApiUrl:
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com

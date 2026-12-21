@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="thaw-release" content="winter-1">
 <title>Thaw · Conversation</title>
 <style>
 /*Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
@@ -217,27 +216,6 @@ header{height:63px}.brand{font-size:26px}.mark{width:31px;height:31px}
 }
 @media(max-height:710px){#scene{width:min(265px,34vh)}#intro{padding:10px}h1{margin:9px 0}#starters{margin-top:14px}}
 @media(max-height:550px){header{height:47px}#scene{display:none}}
-#wear{font-size:14px;color:#254d4b}
-#wear .title{font-size:16px;color:#10383a}
-#wear p,#wMsg{font-size:14px;line-height:1.5;margin:9px 0;color:#426462;overflow-wrap:anywhere}
-#wear input{display:block;width:100%;min-width:0;padding:11px;border:1px solid #94bcb4;border-radius:10px;background:#fafdfb;font:inherit;margin:5px 0 10px}
-#wear button{font-size:14px;font-weight:700;min-height:42px;width:100%;border-radius:11px}
-#wear .primary{background:#006e67;color:white}
-#wear .primary:hover{background:#045652}
-#wear #wExit{color:#903f2e;font-size:13px}
-#wGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(103px,1fr));gap:7px}
-#wGrid div{background:#edf8f4;padding:10px;border-radius:12px;overflow-wrap:anywhere}
-#wGrid strong{display:block;color:#075b53;font-size:18px}
-#wear [hidden]{display:none!important}
-#wMsg:empty{margin:0}
-#wConsent,.healthNote,#shareStrip{background:#eaf7f3;border:1px solid #c6e8dc;padding:11px 13px;border-radius:14px;margin:9px 0;color:#174c47;font-size:14px;line-height:1.5}
-.healthNote{max-width:510px;display:grid;gap:5px}.healthNote small{color:#41615b}
-#watchField{display:block;padding:8px;border:1px solid #82bfb0;border-radius:8px;background:white;color:inherit;font:inherit;width:100%;margin:5px 0 10px}
-#optLabel,#shareStrip{display:flex;align-items:center;gap:10px;font-weight:700}#shareStrip{justify-content:space-between;padding:3px 10px}
-#shareOff{white-space:nowrap;text-decoration:underline}
-#wear #watchShare{flex:none;width:20px;height:20px;margin:0;accent-color:#006e67}
-#wear #shareHint{font-size:13px;margin-bottom:0}
-#shareStrip[hidden],#wConsent[hidden]{display:none}
 </style>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -308,7 +286,7 @@ header{height:63px}.brand{font-size:26px}.mark{width:31px;height:31px}
 <div id="cam-prev" hidden><video id="cam-video" muted autoplay playsinline aria-label="Your live preview"></video><button id="hide" aria-label="Hide preview"><svg aria-hidden="true" class="ic"><use href="#x"/></svg></button></div>
 <div id="error" role="alert" hidden></div>
 <div id="cam-paused" role="status" hidden></div>
-<div id="shareStrip" hidden><span id="shareText"></span><button id="shareOff" type="button">Turn off</button></div><form id="f"><textarea rows="1" id="m" aria-label="Message Thaw" placeholder="Message Thaw…"></textarea>
+<form id="f"><textarea rows="1" id="m" aria-label="Message Thaw" placeholder="Message Thaw…"></textarea>
 <div class="tools"><button type="button" id="camera" aria-pressed="false"><svg aria-hidden="true" class="ic"><use href="#cam"/></svg><span id="cLabel">Camera off</span></button><button type="button" id="preview" aria-controls="cam-prev" aria-expanded="false" hidden><svg aria-hidden="true" class="ic"><use href="#eye"/></svg><span id="pLabel">Show preview</span></button><button id="send" aria-label="Send message"><svg aria-hidden="true" class="ic"><use href="#up"/></svg></button></div></form>
 <footer>English · தமிழ் · Tanglish <span>·</span> <button id="help">Demo &amp; safety</button></footer>
 </div></article>
@@ -316,28 +294,6 @@ header{height:63px}.brand{font-size:26px}.mark{width:31px;height:31px}
 <aside id="panel" aria-labelledby="panelHeading"><button id="close" aria-label="Close insights"><svg aria-hidden="true" class="ic"><use href="#x"/></svg></button>
 <h2 id="panelHeading">How I understand you</h2>
 <p>See what I’ve picked up as we talk. You can correct me anytime.</p>
-<section id="wear" class="group" aria-label="Watch readings">
- <div class="title"><span class="badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="5" width="14" height="14" rx="5"/><path d="M9 5V2h6v3M9 19v3h6v-3M8 12h2l2-3 2 6 1-3h2"/></svg></span>Amazfit Bip 6</div>
- <div id="wLogin">
- <p>Check your latest stored readings. Optional watch notes are off by default.</p>
- <button id="wSample" style="background:#e3f4ef;color:#155b54;margin:2px 0 12px">Try sample readings</button>
- <label for="wKey">Private browser key</label>
- <input id="wKey" type="password" autocomplete="off" placeholder="Paste your browser key" autocapitalize="off" spellcheck="false">
- <button id="wLink" class="primary">Connect watch</button>
- </div>
- <div id="wBody" hidden>
- <p id="wContact"></p><div id="wValues"></div>
-<div id="wConsent" hidden>
-<label for="watchField">Choose a reading</label><select id="watchField"></select>
-<label id="optLabel"><input type="checkbox" id="watchShare" aria-describedby="shareHint">Use watch context in conversation</label>
-<p id="shareHint"></p></div>
- <p id="wInfo">Refresh requests one snapshot via Zepp. It may take a minute. Thaw keeps only the latest summary until replaced, deleted or the pairing expires.</p>
- <button class="primary" id="wGet">Refresh health metrics</button>
- <button id="wDrop" hidden>Cancel request</button>
- <button id="wExit">Disconnect &amp; delete pairing</button>
- </div>
- <div id="wMsg" role="status"></div>
-</section>
 <div class="group"><div class="title"><span class="badge"><svg aria-hidden="true" class="ic"><use href="#talk"/></svg></span>What you shared</div><div id="said"></div></div>
 <div class="group" id="gg"><div class="title"><span class="badge"><svg aria-hidden="true" class="ic"><use href="#spark"/></svg></span>What I’m guessing</div><div id="guess"></div></div>
 <div class="group" id="gh" hidden><div class="title"><span class="badge"><svg aria-hidden="true" class="ic"><use href="#undo"/></svg></span>Earlier context</div><div id="hist"></div></div>
@@ -346,8 +302,8 @@ header{height:63px}.brand{font-size:26px}.mark{width:31px;height:31px}
 <details id="statsBox"><summary>Conversation stats</summary><p id="stats"></p></details>
 </aside></main>
 <dialog id="consent" aria-labelledby="ct"><h2 id="ct">Use camera hints?</h2><p>Thaw keeps a live video stream open while the camera is on. On each eligible send, one small snapshot goes to Amazon Rekognition. No audio or video recording. Thaw doesn’t save snapshots. AWS may process them under its AI service terms.</p><p>The preview starts hidden. Hiding it keeps snapshots enabled. After a check-in, snapshots pause for five messages. Select Turn off to stop the camera. Use only your own face.</p><div class="row"><button data-cancel>Keep off</button><button id="allow" class="primary">Turn on camera</button></div></dialog>
-<dialog id="info" aria-labelledby="it"><h2 id="it">Privacy &amp; help</h2><p>Thaw is a demo. AI processes your messages and can make mistakes. Avoid personal details. Forget conversation requests deletion of this session from Thaw.</p><p>Watch refresh is optional. Watch notes are off by default. If enabled for one message, Gemini receives a topic and metric name to choose a reflection. The number is added in your browser and stays out of chat memory. Use Disconnect &amp; delete pairing to erase it and revoke both keys. Pairings expire after 24 hours. Expired records are queued for deletion.</p><p>Camera hints are optional. When enabled, an eligible send shares one snapshot with Amazon Rekognition, even with the preview hidden. Expression scores describe appearances and can be wrong about how you feel.</p><p>Thaw is not therapy and never diagnoses. If you are in danger in India, call 112. Tele-MANAS is available on 14416.</p><div class="row"><button class="primary" data-cancel>Got it</button></div></dialog>
-<dialog id="erase" aria-labelledby="et"><h2 id="et">Forget this conversation?</h2><p>This will stop the camera and delete the conversation and its insights from Thaw. This also clears the browser key. Watch data is separate. Use Disconnect &amp; delete pairing in Insights to erase it. You can’t undo this.</p><div class="row"><button data-cancel>Cancel</button><button id="delete" class="primary">Forget conversation</button></div></dialog>
+<dialog id="info" aria-labelledby="it"><h2 id="it">Privacy &amp; help</h2><p>Thaw is a demo. AI processes your messages and can make mistakes. Avoid personal details. Forget conversation requests deletion of this session from Thaw.</p><p>Camera hints are optional. When enabled, an eligible send shares one snapshot with Amazon Rekognition, even with the preview hidden. Expression scores describe appearances and can be wrong about how you feel.</p><p>Thaw is not therapy and never diagnoses. If you are in danger in India, call 112. Tele-MANAS is available on 14416.</p><div class="row"><button class="primary" data-cancel>Got it</button></div></dialog>
+<dialog id="erase" aria-labelledby="et"><h2 id="et">Forget this conversation?</h2><p>This will stop the camera and delete the conversation and its insights from Thaw. You can’t undo this.</p><div class="row"><button data-cancel>Cancel</button><button id="delete" class="primary">Forget conversation</button></div></dialog>
 <script>
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 const CAMERA_SUMMARY_TEXT={
@@ -562,13 +518,13 @@ $("f").onsubmit=async e=>{
  const camOn=!!camStream,skip=!known||cd>0||rejected;
  const data={message:t,camera_enabled:camOn};
  if(camOn&&!skip){try{const frame=captureFrame();if(frame)data.image=frame}catch{}}
- const choice=wearable.take(t);const row=bubble(t,true);$("m").value="";resize();
+ const row=bubble(t,true);$("m").value="";resize();
  const wait=el("div","",data.image?"Snapshot sent · Thinking":"Thinking");wait.id="thinking";wait.setAttribute("role","status");$("log").append(wait);bottom();
  try{
  const r=await send("/chat",data);
  if(typeof r.reply!=="string"||!Array.isArray(r.state?.claims)||!r.state.metrics)throw Error();
  const pin=near();wait.remove();
- const answerNode=bubble(r.reply,false,["safety","safety_check"].includes(r.action));
+ bubble(r.reply,false,["safety","safety_check"].includes(r.action));
  known=Number.isInteger(r.camera_cooldown_remaining)&&r.camera_cooldown_remaining>=0;
  if(known)cd=r.camera_cooldown_remaining;
  if(r.camera_active===false||r.camera_state==="rejected")rejected=true;
@@ -577,7 +533,6 @@ $("f").onsubmit=async e=>{
  if(ins&&!["disabled","no_image"].includes(ins.reason))renderCameraInsights(ins);
  else if(camOn&&!skip&&!data.image)renderCameraInsights({reason:"frame_unavailable"});
  render(r.state);if(pin)bottom();else visible("latest",true);
- wearable.reflect(choice,r,answerNode).catch(()=>{});
  }catch{
  known=false;status();row.remove();$("m").value=t+($("m").value?"\n"+$("m").value:"");resize();
  if(!$("log").querySelector(".turn")){visible("log",false);visible("intro",true)}
@@ -589,7 +544,7 @@ $("forget").onclick=()=>$("erase").showModal();
 document.querySelectorAll("[data-cancel]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 $("delete").onclick=async()=>{
  if(busy)return;
- wearable.clear();$("erase").close();stopCamera();setBusy(true);$("camera").disabled=true;showError("");
+ $("erase").close();stopCamera();setBusy(true);$("camera").disabled=true;showError("");
  try{
  await send("/session",{},"DELETE");
  sid=crypto.randomUUID();sessionStorage.setItem("sid",sid);
@@ -608,170 +563,4 @@ $("open").onclick=()=>drawer(true);$("close").onclick=$("veil").onclick=()=>draw
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("panel").classList.contains("visible"))drawer(false)});
 matchMedia("(max-width:950px)").onchange=()=>drawer(false);
 render(empty());status();
-const wearable=(()=>{
- const base=window.WATCH_API||location.origin;
- let sampleMode=false;
- let key='',job=null,timer=0,generation=0,working=false;
- const tell=t=>$('wMsg').textContent=t;
- function lock(v){
-   working=v;
-   for(const b of document.querySelectorAll('#wear button')) b.disabled=v;
- }
- function clear(){
-   resetShare(true);
-   sampleMode=false;generation++;clearTimeout(timer);key='';job=null;$('wKey').value='';
-   $('wValues').replaceChildren();$('wContact').textContent='';tell('');
-   visible('wLogin',true); visible('wBody',false);lock(false)
- }
- async function api(path,method='GET'){
-   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
-   try{
-     const res=await fetch(base+'/health/'+path,{method,headers:{Authorization:'Bearer '+key,...(method==='POST'?{'X-Thaw-Consent':'snapshot'}:{})},redirect:'error',cache:'no-store',credentials:'omit',signal:controller.signal});
-     if(!res.ok)throw Error(String(res.status));
-     return res.status===204?{}:await res.json();
-   }finally{clearTimeout(timeout)}
- }
- const when=s=>new Date(s).toLocaleString();
- function display(j){
-   resetShare(true);
-   job=j;
-   visible('wLogin',false);visible('wBody',true);
-   visible('wInfo',!sampleMode);
-   $('wExit').textContent=sampleMode?'Exit sample mode':exitLabel;
-   $('wGet').textContent=sampleMode?'Refresh sample readings':'Refresh health metrics';
-   const pending=j.status==='pending', completed=j.status==='complete';
-   visible('wGet',!pending);visible('wDrop',!!j.requestId&&!sampleMode);
-   $('wDrop').textContent=pending?'Cancel request':'Delete snapshot';
-   $('wContact').textContent=j.lastSeenAt?'Last watch contact · '+when(j.lastSeenAt):'No watch contact yet. Keep Zepp connected.';
-   const div=$('wValues');div.replaceChildren();
-   if(pending){
-      tell('Waiting for the watch until '+new Date(j.expiresAt).toLocaleTimeString()+'.');
-      timer=setTimeout(()=>run('requests/'+j.requestId),5000);return;
-   }
-   if(!completed){tell(j.status==='expired'?'Request expired. Check Bluetooth and Zepp, then refresh.':'Ready when you are.');return}
-   const result=j.result;
-   if('simulated' in result)prepare(result);
-   if(result.simulated)div.append(el('strong','','Sample data'));
-   div.append(el('p','','Snapshot captured '+when(result.capturedAt)+'. Readings may be older.'));
-   const grid=el('div','');grid.id='wGrid';
-   for(const [name,value,unit] of result.readings){
-     const tile=el('div','',name);tile.append(el('strong','',value+' '+unit));grid.append(tile)
-   }
-   div.append(grid);
-   if(result.available.length)div.append(el('p','','Available groups · '+result.available.join(', ')));
-   if(sampleMode){
-     $('wContact').textContent='Example only · No personal readings';
-     tell('');return
-   }
-   tell(!result.hasMetrics?'The watch returned no measurements.':result.readings.length?'Stored readings only. No live monitoring.':'No supported summary values in this snapshot.')
- }
- async function run(path,method='GET'){
-   if(working)return;
-   resetShare(true);clearTimeout(timer);lock(true);const g=++generation;
-   tell('Checking watch connection…');
-   try{
-     const data=await api(path,method);
-     if(g!==generation)return;
-     if(method==='DELETE'){
-       if(path==='pair'){clear();tell('Pairing deleted.');return}
-       display({status:'idle',lastSeenAt:job?.lastSeenAt});return;
-     }
-     display(data);
-   }catch(e){
-     if(g!==generation)return;
-     if(e.message==='401'){clear();tell('Browser key expired or invalid. Check your pairing.');return}
-     if(!job)key='';
-     tell(e.message==='429'?'Rate limit reached. Wait before retrying.':'Could not verify the request. Check your connection.');
-     if(job?.status==='pending'||(job&&method==='POST'))timer=setTimeout(()=>run('requests/current'),10000);
-   }finally{if(g===generation)lock(false)}
- }
- $('wLink').onclick=()=>{
-   key=$('wKey').value.trim();$('wKey').value='';
-   if(!/^[\w-]{22}\.[\w-]{43}$/.test(key)){key='';tell('Enter the private browser key.');return}
-   run('requests/current')
- };
- const exitLabel=$('wExit').textContent;
- function sample(){
-   if(working)return;
-   clear();sampleMode=true;
-   display({status:'complete',requestId:'example',result:{
-     capturedAt:new Date().toISOString(),hasMetrics:true,simulated:true,available:[],
-     readings:[['Heart rate',72,'bpm'],['Resting heart rate',61,'bpm'],['SpO₂',98,'%'],['Stress',26,''],['Sleep',438,'min'],['Steps',3250,''],['Calories',214,'kcal'],['PAI',48,'']]
-   }})
- }
- $('wSample').onclick=sample;
- $('wGet').onclick=()=>sampleMode?sample():run('requests','POST');
- $('wDrop').onclick=()=>run('requests/'+job.requestId,'DELETE');
- $('wExit').onclick=()=>{if(sampleMode){clear();return}if(confirm('Delete the watch pairing, pending request and stored health summary? Both keys will stop working.'))run('pair','DELETE')};
- let epoch=0,expiryTimer,controller;
- const opt=$('watchShare'),sel=$('watchField'),hint=$('shareHint');
- function resetShare(erase=false){
-   epoch++;opt.checked=false;controller?.abort();clearTimeout(expiryTimer);
-   visible('shareStrip',false);
-   if(erase){visible('wConsent',false);document.querySelectorAll('.healthNote').forEach(x=>x.remove())}
- }
- function prepare(result){
-   resetShare(true);sel.replaceChildren();
-   const age=Date.now()-Date.parse(result.capturedAt);
-   if(!Number.isFinite(age)||age< -60000||age>=900000)return;
-   for(const [name,n,unit] of result.readings){
-     if(!['Sleep','Steps'].includes(name)||!Number.isInteger(+n)||+n<0||+n>(name==='Sleep'?1440:200000))continue;
-     const o=el('option','',name+' · '+(name==='Sleep'?Math.floor(n/60)+' h '+n%60+' min':n));
-     o.value=name;sel.append(o)
-   }
-   if(!sel.options.length)return;
-   visible('wConsent',true);
-   hint.textContent=sampleMode?'For one relevant reply. Sample notes are created in your browser.':'For one relevant reply. Gemini sees the topic and metric name. Your browser adds the value. Readings may be older than the snapshot.';
-   expiryTimer=setTimeout(()=>resetShare(true),900000-age)
- }
- function arm(){
-   if(!opt.checked){resetShare();return}
-   $('shareText').textContent=(job.result.simulated?'Sample · ':'')+sel.selectedOptions[0].textContent+' · next message only';
-   visible('shareStrip',true)
- }
- opt.onchange=arm;sel.onchange=()=>{resetShare();hint.textContent=sampleMode?'Select to use this sample once.':'Switch on to use this choice once. Gemini gets the topic and metric name only.'};
- $('shareOff').onclick=()=>resetShare();
- function take(t){
-   if(!opt.checked||working||!job?.result||$('wConsent').hidden)return null;
-   const metric=sel.value,label=sel.selectedOptions[0].textContent;
-   const simulated=job.result.simulated,stamp=job.result.capturedAt;
-   resetShare();hint.textContent='Off again. Select this option before another message to use it again.';
-   const topic=classify(t,metric);
-   if(!topic||Date.now()-Date.parse(stamp)>900000){tell('Watch note skipped. No matching topic or fresh snapshot.');return null}
-   return {epoch,topic,metric,label,simulated,stamp,id:job.requestId}
- }
- function classify(t,m){
-   if(/\b(no|not|never|don't|don’t|dont|stop|leave|just listen|only listen|rather not|change the subject|yesterday|was|friend|he|she|they|my (?:brother|sister|mom|dad))\b|வேண்டா|venam|vendam|மட்டும்/iu.test(t))return '';
-   if(m==='Sleep'&&/\b(sleep|slept|tired|exhausted|sleepy|fatigue|tiredness|thookam|sorvu)\b|தூக்க|சோர்வ/iu.test(t))return 'rest';
-   if(m==='Steps'&&/\b(walk|walking|walked|steps|hike|hiking|exercise|ran|running)\b|நடந்த|நடை/iu.test(t))return 'movement';
-   return ''
- }
- async function reflect(c,r,node){
-   if(!c||c.epoch!==epoch)return;
-   if(!['explore','respond','casual','practical'].includes(r.action)||r.camera_insights?.included_in_response_prompt){
-     tell('Watch note skipped for this reply.');return
-   }
-   if(sampleMode){
-     const pin=near(),card=el('div','healthNote','');
-     card.append(el('strong','','Sample data · '+c.label),el('div','',c.metric==='Sleep'?'How you felt on waking matters more than a sleep total.':'Your step count alone cannot tell how the walk felt.'),el('small','','Local example · One message only'));
-     node.append(card);if(pin)bottom();return
-   }
-   controller=new AbortController();const ac=controller;
-   const timeout=setTimeout(()=>ac.abort(),10000);
-   const note=el('div','healthNote','Checking optional watch context…');node.append(note);
-   try{
-     const res=await fetch(base+'/health/context',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','X-Thaw-Consent':'one-reply'},body:JSON.stringify({requestId:c.id,metric:c.metric,topic:c.topic,question:!/[?？]/.test(r.reply)}),signal:ac.signal,cache:'no-store',redirect:'error',credentials:'omit'});
-     if(!res.ok)throw Error();
-     const v=await res.json();
-     if(c.epoch!==epoch||!v.text||v.metric!==c.metric||job?.requestId!==c.id||Date.now()-Date.parse(c.stamp)>900000){note.remove();return}
-     const pin=near();
-     note.replaceChildren(el('strong','',(c.simulated||v.simulated?'Sample data':'Watch snapshot')+' · '+c.label),el('div','',v.text),el('small','',(v.ai?'Gemini selection':'Local template')+' · Snapshot '+new Date(c.stamp).toLocaleTimeString()+' · Readings may be older'));
-     if(pin)bottom()
-   }catch{note.remove();if(c.epoch===epoch)tell('Watch note unavailable. Your chat still works.')}
-   finally{clearTimeout(timeout);if(controller===ac)controller=null}
- }
-
- window.addEventListener('pagehide',clear);
- return {clear,take,reflect}
-})();
 </script></body></html>
